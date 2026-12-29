@@ -1,0 +1,9 @@
+name: check
+on: [pull_request]
+jobs:
+  structure:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 確認各模組有說明文件
+        run: for d in modules/*/; do test -f "$d/README.md" || exit 1; done
